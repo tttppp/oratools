@@ -93,7 +93,6 @@ BARR:
 		Bounds: 2048, 853
 		DecorationBounds: 2048, 2048
 	HitShape:
-		UseTargetableCellsOffsets: false
 		TargetableOffsets: 0,0,0, 630,-512,0, 355,512,0, -281,-512,0, -630,512,0
 		Type: Rectangle
 			TopLeft: -1036, -768
@@ -101,13 +100,11 @@ BARR:
 	Building:
 		Footprint: x= xx ==
 		LocalCenterOffset: 0,-200,0
-	RallyPoint:
 	Exit@1:
 		SpawnOffset: 700,-100,0
 		ExitCell: 1,0
 	Exit@2:
 		SpawnOffset: -700,600,0
-		ExitCell: 0,2
 
 TENT:
 	Selectable:
@@ -115,16 +112,13 @@ TENT:
 		DecorationBounds: 2048, 2048
 	Building:
 		Footprint: x= xx ==
-		Dimensions: 2,3
 		LocalCenterOffset: 0,-200,0
-	RallyPoint:
 	Exit@1:
 		SpawnOffset: 700,-100,0
 		ExitCell: 1,0
 		Facing: 512
 	Exit@2:
 		SpawnOffset: -700,600,0
-		ExitCell: 0,2
 		Facing: 1024
 
 TENF:

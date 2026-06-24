@@ -41,8 +41,8 @@ def _replay_opt(fn, args):
         logging.info(f'Replay: {replay}')
         try:
             fn(replay, args)
-        except:
-            logging.error('unable to read %s', replay)
+        except e:
+            logging.error('unable to read %s %s', replay, e)
 
 
 def _mappack(args):

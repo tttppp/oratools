@@ -52,6 +52,7 @@ class _Extensions:
             Weapons=set(),
             Notifications=set(),
             Voices=set(),
+            FluentMessages=set(),
         )
         self._files = set()
 

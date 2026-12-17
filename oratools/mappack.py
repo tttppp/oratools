@@ -222,7 +222,7 @@ def mappack(args):
             src_ext_files = list(extensions.get_files())
             dst_ext_files = [op.join(mapdir, op.basename(f)) for f in src_ext_files]
             for src, dst in zip(src_ext_files, dst_ext_files):
-                shutil.copyfile(src, dst)
+                shutil.copy(src, dst)
             ext_files = set(dst_ext_files)
 
             # Zip referenced content into the new map

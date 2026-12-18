@@ -222,7 +222,10 @@ def mappack(args):
             src_ext_files = list(extensions.get_files())
             dst_ext_files = [op.join(mapdir, op.basename(f)) for f in src_ext_files]
             for src, dst in zip(src_ext_files, dst_ext_files):
-                shutil.copy(src, dst)
+                if op.isdir(src):
+                    shutil.copytree(src, dst)
+                else:
+                    shutil.copyfile(src, dst)
             ext_files = set(dst_ext_files)
 
             # Zip referenced content into the new map
@@ -248,4 +251,12 @@ def mappack(args):
 
                     logging.info("    [%s] %s", action, op.basename(new_file))
                     if new_file not in remove_files:
-                        mapf.write(new_file, arcname=op.basename(new_file))
+                        if op.isdir(new_file):  # TODO: only one level added
+                            mapf.mkdir(op.basename(new_file))
+                            for f in os.listdir(new_file):
+                                mapf.write(
+                                    op.join(new_file, f),
+                                    op.join(op.basename(new_file), f),
+                                )
+                        else:
+                            mapf.write(new_file, op.basename(new_file))
